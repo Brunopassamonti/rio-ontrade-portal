@@ -1,0 +1,172 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10271F"><title>On-Trade OS · SP/RJ 2027</title><style>
+    :root{
+      --ink:#17201C; --forest:#10271F; --forest-2:#163529; --forest-3:#1F4A3A;
+      --orange:#E87924; --orange-2:#FFB25D; --cream:#F4F1E9; --paper:#FBFAF6;
+      --white:#FFF; --muted:#68736D; --line:rgba(16,39,31,.13);
+      --shadow:0 24px 70px rgba(16,39,31,.15); --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+      radial-gradient(circle at 10% -5%,rgba(232,121,36,.22),transparent 26%),
+      radial-gradient(circle at 95% 8%,rgba(31,74,58,.15),transparent 24%),
+      linear-gradient(180deg,#EAF0EC 0%,var(--cream) 46%,#E8E3D8 100%);}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+    .shell{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:22px 0 76px}
+    .topbar{position:sticky;top:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 14px 12px 18px;border:1px solid rgba(255,255,255,.55);border-radius:18px;background:rgba(251,250,246,.82);backdrop-filter:blur(18px);box-shadow:0 10px 35px rgba(16,39,31,.08)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+    .brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--forest);color:var(--orange);font-size:17px}
+    .topnav{display:flex;gap:8px;align-items:center}
+    .topnav a{text-decoration:none;font-size:12px;font-weight:800;padding:10px 12px;border-radius:11px;color:var(--forest)}
+    .topnav a:hover{background:#E8EFEA}
+    .topnav .cta{background:var(--forest);color:var(--white)}
+
+    /* Hero — curto, sem painel de métricas (isso agora é o Score Rio) */
+    .hero{margin-top:18px;border-radius:36px;overflow:hidden;position:relative;padding:56px 58px;background:
+      linear-gradient(130deg,rgba(9,26,20,.98),rgba(15,46,36,.94)),
+      linear-gradient(45deg,var(--forest),var(--forest-3));color:var(--white);box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;right:-110px;top:-150px;width:420px;height:420px;border-radius:50%;border:64px solid rgba(232,121,36,.10)}
+    .hero:after{content:"";position:absolute;left:52%;bottom:-230px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(232,121,36,.18),transparent 64%)}
+    .hero-inner{position:relative;z-index:2;max-width:720px}
+    .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:#C5D7CF}
+    h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 10px}
+    .hero-sub{font-size:clamp(17px,2vw,21px);font-weight:800;color:var(--orange-2);margin:0 0 14px;letter-spacing:-.01em}
+    .hero-copy{font-size:15px;line-height:1.6;color:#D8E5DF;max-width:600px;margin:0}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-width:220px;padding:16px 18px;border-radius:15px;text-decoration:none;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.16);transition:.2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--orange);color:#1B211E;border-color:var(--orange)}
+    .btn-ghost{background:rgba(255,255,255,.08);color:white}
+    .btn.is-disabled{opacity:.5;pointer-events:none}
+
+    .section{margin-top:30px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:0 4px 15px}
+    .section-head h2{margin:0;font-size:28px;letter-spacing:-.035em}
+    .section-head p{margin:0;color:var(--muted);max-width:530px;line-height:1.5;font-size:14px}
+
+    /* Score atual Rio — bloco inteiro clicável */
+    .score-panel{display:block;text-decoration:none;color:inherit;padding:26px 28px;border-radius:28px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:0 16px 45px rgba(16,39,31,.08);transition:.2s ease}
+    .score-panel:hover{transform:translateY(-3px);box-shadow:0 24px 55px rgba(16,39,31,.13);border-color:rgba(232,121,36,.4)}
+    .score-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+    .score-top h2{margin:0;font-size:26px;letter-spacing:-.03em}
+    .score-top p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .score-cta{font-weight:900;font-size:12px;color:var(--forest-3);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+    .score-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .score-item{padding:16px;border-radius:16px;background:#F2F4F1}
+    .score-item strong{display:block;font-size:26px;letter-spacing:-.03em}
+    .score-item strong.pending{color:var(--muted);font-size:22px}
+    .score-item span{display:block;margin-top:6px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+    .score-note{margin-top:14px;color:var(--muted);font-size:11px;line-height:1.5}
+
+    /* Brand Ambassadors */
+    .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .ba-card{position:relative;display:flex;flex-direction:column;min-height:330px;padding:26px;border-radius:28px;background:rgba(255,255,255,.82);border:1px solid var(--line);box-shadow:0 16px 45px rgba(16,39,31,.09);overflow:hidden;transition:.22s ease}
+    .ba-card:hover{transform:translateY(-5px);box-shadow:0 24px 55px rgba(16,39,31,.14)}
+    .ba-card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;bottom:-70px;background:rgba(232,121,36,.10)}
+    .ba-id{display:flex;align-items:center;justify-content:space-between}
+    .avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:white;font-size:18px;font-weight:950;background:linear-gradient(145deg,var(--forest-3),var(--forest))}
+    .ba-role{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:900;color:var(--muted);text-align:right;max-width:130px;line-height:1.4}
+    .ba-card h3{font-size:28px;letter-spacing:-.04em;margin:20px 0 6px;position:relative;z-index:2}
+    .ba-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0;position:relative;z-index:2}
+    .ba-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0;position:relative;z-index:2}
+    .ba-metrics div{padding:10px 6px;border-radius:12px;background:#EEF2EF;text-align:center}
+    .ba-metrics strong{display:block;font-size:16px}
+    .ba-metrics span{display:block;margin-top:3px;font-size:8.5px;color:var(--muted);text-transform:uppercase;font-weight:800;letter-spacing:.04em;line-height:1.25}
+    .ba-status{display:inline-flex;align-items:center;gap:6px;margin:2px 0 18px;padding:8px 13px;border-radius:999px;background:#EDF2EE;border:1px solid rgba(16,39,31,.08);font-size:11px;font-weight:700;color:var(--muted);position:relative;z-index:2;width:fit-content}
+    .ba-status b{color:var(--forest-3);font-weight:900}
+    .arrow-link{margin-top:auto;font-weight:900;color:var(--forest);display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;position:relative;z-index:2}
+    .arrow-link span:last-child{display:inline-block;transition:.15s ease}
+    .arrow-link:hover span:last-child{transform:translateX(3px)}
+
+    /* Pilares */
+    .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .pillar{padding:23px;border-radius:22px;background:var(--paper);border:1px solid var(--line);min-height:180px;display:flex;flex-direction:column}
+    .pillar i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--orange);text-transform:uppercase}
+    .pillar h3{margin:13px 0 9px;font-size:21px}
+    .pillar p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+    .pillar .arrow-link{margin-top:16px;font-size:12px;color:var(--forest)}
+
+    /* Central de arquivos */
+    .files-primary{margin-bottom:14px}
+    .fill-card{border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.85);box-shadow:0 16px 45px rgba(16,39,31,.08);overflow:hidden;transition:.2s ease}
+    .fill-card[open]{box-shadow:0 24px 55px rgba(16,39,31,.14)}
+    .fill-card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:24px 26px}
+    .fill-card>summary::-webkit-details-marker{display:none}
+    .fill-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--forest-3),var(--forest));color:var(--orange);font-size:20px;flex:none}
+    .fill-head{display:flex;flex-direction:column;gap:3px}
+    .fill-head strong{font-size:18px;letter-spacing:-.02em}
+    .fill-head span{font-size:12px;color:var(--muted)}
+    .fill-cta{margin-left:auto;font-weight:900;font-size:13px;color:var(--forest-3);white-space:nowrap;flex:none;display:flex;align-items:center;gap:6px}
+    .fill-card[open] .cta-closed{display:none}
+    .fill-card:not([open]) .cta-open{display:none}
+    .fill-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 22px 24px}
+    .fill-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:13px;text-decoration:none;background:#F2F4F1;border:1px solid rgba(16,39,31,.07);font-weight:800;font-size:13px;color:var(--ink);transition:.16s ease}
+    .fill-link:hover{transform:translateX(3px);border-color:rgba(232,121,36,.55)}
+    .fill-link i{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(232,121,36,.16);color:#8A4B12;white-space:nowrap}
+
+    .drive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .drive-card{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:20px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:.18s ease;min-height:140px}
+    .drive-card:hover{transform:translateY(-3px);border-color:rgba(232,121,36,.5)}
+    .drive-card strong{font-size:15px}
+    .drive-card span{font-size:12px;color:var(--muted);line-height:1.5}
+    .drive-status{margin-top:auto;font-size:11px;font-weight:900;letter-spacing:.04em;color:var(--forest-3)}
+    .drive-card.is-disabled{opacity:.55;pointer-events:none}
+    .drive-card.is-disabled .drive-status{color:var(--muted)}
+
+    /* Acessos principais */
+    .shortcuts{display:flex;gap:10px;flex-wrap:wrap}
+    .shortcut{flex:1 1 160px;text-align:center;padding:15px 14px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid var(--line);text-decoration:none;color:var(--forest);font-weight:900;font-size:13px;transition:.18s ease}
+    .shortcut:hover{transform:translateY(-2px);border-color:rgba(232,121,36,.5);background:white}
+    .shortcut.is-disabled{opacity:.5;pointer-events:none}
+
+    .footer-card{margin-top:34px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:35px;border-radius:30px;background:linear-gradient(135deg,var(--forest),#081A14);color:white;box-shadow:var(--shadow)}
+    .footer-card h2{font-size:32px;margin:0;letter-spacing:-.04em}
+    .footer-card p{margin:11px 0 0;color:#C5D7CF;line-height:1.55}
+    .footer-actions{display:grid;gap:10px}
+    .footer-actions a{padding:15px 17px;border-radius:14px;text-decoration:none;font-weight:900;text-align:center;background:var(--orange);color:#17201C}
+    .footer-actions a:last-child{background:rgba(255,255,255,.09);color:white}
+    .legal{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}
+    .mobile-dock{display:none}
+
+    [data-link].is-disabled,[data-drive].is-disabled{opacity:.5;pointer-events:none}
+
+    @media(max-width:900px){
+      .topnav a:not(.cta){display:none}
+      .hero{padding:44px 30px}
+      .score-grid{grid-template-columns:repeat(2,1fr)}
+      .ba-grid{grid-template-columns:repeat(2,1fr)}
+      .pillars{grid-template-columns:repeat(2,1fr)}
+      .drive-grid{grid-template-columns:repeat(2,1fr)}
+      .fill-body{grid-template-columns:1fr}
+      .footer-card{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .shell{width:min(100% - 20px,1180px);padding-top:10px} .topbar{top:8px} .brand span:last-child{display:none}
+      .hero{padding:34px 20px;border-radius:26px} h1{font-size:32px} .hero-sub{font-size:16px} .hero-copy{font-size:14px}
+      .actions{display:grid} .btn{width:100%;min-width:0}
+      .score-grid{grid-template-columns:repeat(2,1fr)} .score-top{flex-direction:column;align-items:flex-start;gap:6px}
+      .ba-grid,.pillars,.drive-grid{grid-template-columns:1fr}
+      .section-head{align-items:start;flex-direction:column;gap:8px}
+      .shortcuts{flex-direction:column} .shortcut{flex:none;width:100%}
+      .fill-card>summary{flex-wrap:wrap;row-gap:10px} .fill-cta{margin-left:0;flex:1 1 100%}
+      .drive-card{min-height:auto}
+      .footer-card{padding:25px}
+      .mobile-dock{display:grid;position:fixed;z-index:50;left:10px;right:10px;bottom:10px;grid-template-columns:repeat(5,1fr);padding:7px;border-radius:18px;background:rgba(9,26,20,.93);backdrop-filter:blur(16px);box-shadow:0 12px 45px rgba(0,0,0,.24)}
+      .mobile-dock a{padding:10px 4px;text-align:center;color:#DCE8E2;text-decoration:none;font-size:10px;font-weight:800} .mobile-dock a b{display:block;color:var(--orange);font-size:17px;margin-bottom:3px}
+    }
+  
+.topbar{flex-wrap:wrap}.topnav{flex-wrap:wrap}.picker{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.picker button,.config-actions button{font:inherit;font-weight:800;font-size:12px;cursor:pointer;padding:10px 12px;border-radius:9px;border:0;background:transparent;color:var(--forest)}.picker button[aria-pressed=true],.config-actions button[type=submit]{background:var(--forest);color:white}.module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.module{scroll-margin-top:100px;min-height:205px}.module:target{outline:2px solid var(--orange)}.access[aria-disabled=true]{opacity:.58;cursor:pointer}.config-panel{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--paper);margin-top:24px;scroll-margin-top:100px}.config-panel summary{cursor:pointer;font-size:20px;font-weight:800}.config-panel p,.notice{color:var(--muted);font-size:13px;line-height:1.6}.config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.field{display:block;font-size:13px;font-weight:700}.field input{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}.config-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.scope-strip{padding:18px 22px;border:1px solid var(--line);background:var(--paper);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.scope-strip strong{font-size:18px}.scope-strip p{margin:0;font-size:13px;color:var(--muted)}.security{margin-top:20px;padding:16px 18px;border-left:3px solid var(--orange);background:var(--paper);line-height:1.6;font-size:13px;color:var(--muted)}@media(max-width:900px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.module-grid,.config-grid{grid-template-columns:1fr}.topnav{display:none}.hero{padding:34px 25px}.module{min-height:160px}.shell{padding-bottom:100px}}
+.workbench{margin-top:30px;scroll-margin-top:120px}.workbench h2{font-size:28px;letter-spacing:-.035em}.flow-scroll{overflow-x:auto;padding:6px 3px 16px}.flow-grid{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:12px;min-width:1140px}.flow-node{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:15px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:145px;position:relative}.flow-node[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.flow-node i{font-style:normal;display:block;font-weight:900;color:var(--orange);font-size:11px;letter-spacing:.12em}.flow-node strong{display:block;font-size:17px;margin:10px 0}.flow-node small{font-size:12px;line-height:1.5}.detail-pane{background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:22px;min-height:150px;margin-top:8px}.detail-pane h3{margin:0 0 10px;font-size:22px}.detail-pane p{line-height:1.6;color:var(--muted);font-size:14px}.territory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.territory-list details{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:16px}.territory-list summary{cursor:pointer;font-weight:800}.territory-list p{font-size:13px;line-height:1.55;color:var(--muted)}.territory-list em{font-style:normal;font-size:10px;color:var(--forest-3);text-transform:uppercase;letter-spacing:.08em;font-weight:800;display:block;margin-top:10px}.local-preview{display:inline-flex;color:var(--forest);font-size:13px;font-weight:800;text-decoration:underline;margin-top:12px}.filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.filter-row input{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;flex:1;min-width:200px}.workbench .caption{font-size:12px;color:var(--muted);line-height:1.5}@media(max-width:600px){.territory-list{grid-template-columns:1fr}.detail-pane{padding:18px}.flow-grid{grid-template-columns:repeat(6,180px);min-width:1140px}}</style></head><body><main class="shell" id="top"><header class="topbar"><a class="brand" href="#top"><span class="brand-mark">OS</span>On-Trade · 2027</a><nav class="topnav" aria-label="Navegação"><a href="#estrategia">Estratégia</a><a href="#territorios">Territórios</a><a href="#performance">Performance</a><a href="#config" data-setup>Configuração</a></nav><div class="picker" role="group" aria-label="Praça"><button type="button" data-scope="SP/RJ" aria-pressed="true">SP/RJ</button><button type="button" data-scope="RJ" aria-pressed="false">RJ</button><button type="button" data-scope="SP" aria-pressed="false">SP</button></div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Operating System / 2027</div><h1>On-Trade<br>SP + RJ</h1><p class="hero-sub">Planejamento e gestão em um só lugar.</p><p class="hero-copy">Selecione a praça e navegue pelos módulos. Os documentos e indicadores permanecem em suas bases autorizadas.</p><div class="actions"><a class="btn btn-primary access" data-key="master" target="_blank" rel="noopener noreferrer" aria-disabled="true">Abrir planilha mestre ↗</a><a class="btn btn-ghost" href="#config" data-setup>Configurar acessos →</a></div></div></section>
+<div class="scope-strip"><div><strong id="scope-title">Visão integrada SP/RJ</strong><p id="scope-desc">Configure os acessos de cada praça separadamente.</p></div><a class="access arrow-link" data-key="legacy" target="_blank" rel="noopener noreferrer" aria-disabled="true">Sistema anterior ↗</a></div>
+<section class="section"><div class="section-head"><div><div class="eyebrow" style="color:var(--orange)">Arquitetura de gestão</div><h2>Módulos</h2></div><p>Os acessos correspondem à praça selecionada.</p></div><div class="module-grid"><article class="pillar module" id="estrategia"><i>01 / <span data-label>SP/RJ</span></i><h3>Visão estratégica</h3><p>Diretrizes, objetivos e arquitetura de planejamento.</p><a class="local-preview" href="#fluxo-estrategico">Explorar fluxo →</a><a class="arrow-link access" data-key="estrategia" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="inteligencia"><i>02 / <span data-label>SP/RJ</span></i><h3>Inteligência</h3><p>Mercado, cultura, comportamento, ocasiões e evidências.</p><a class="arrow-link access" data-key="inteligencia" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="territorios"><i>03 / <span data-label>SP/RJ</span></i><h3>Territórios</h3><p>Organização geográfica, contas e diagnóstico contextual.</p><a class="local-preview" href="#ecossistemas-territoriais">Explorar ecossistemas →</a><a class="arrow-link access" data-key="territorios" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="plataformas"><i>04 / <span data-label>SP/RJ</span></i><h3>Plataformas</h3><p>Projetos, eventos, novos negócios e recursos.</p><a class="arrow-link access" data-key="plataformas" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="pessoas"><i>05 / <span data-label>SP/RJ</span></i><h3>Pessoas</h3><p>Responsabilidades, carteiras e rotina de gestão.</p><a class="arrow-link access" data-key="pessoas" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="calendario"><i>06 / <span data-label>SP/RJ</span></i><h3>Calendário</h3><p>Marcos, cronograma, recursos e dependências.</p><a class="arrow-link access" data-key="calendario" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="performance"><i>07 / <span data-label>SP/RJ</span></i><h3>Performance</h3><p>Execução, indicadores e revisão de resultados.</p><a class="arrow-link access" data-key="performance" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article><article class="pillar module" id="biblioteca"><i>08 / <span data-label>SP/RJ</span></i><h3>Biblioteca</h3><p>Guias, documentos, modelos e materiais.</p><a class="arrow-link access" data-key="biblioteca" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Abrir módulo</span><span>→</span></a></article></div></section>
+<section class="workbench" id="fluxo-estrategico"><div class="section-head"><div><div class="eyebrow" style="color:var(--orange)">Visão estratégica / <span data-label>SP/RJ</span></div><h2>Da leitura à decisão</h2></div><p>Selecione uma etapa para ler o método. O plano específico permanece na base autorizada.</p></div><div class="flow-scroll" tabindex="0" aria-label="Fluxo horizontal de planejamento"><div class="flow-grid"><button type="button" class="flow-node" data-stage="0" aria-pressed="true"><i>01</i><strong>Inteligência</strong><small>O que está acontecendo?</small></button><button type="button" class="flow-node" data-stage="1" aria-pressed="false"><i>02</i><strong>Diagnóstico</strong><small>O que explica a situação?</small></button><button type="button" class="flow-node" data-stage="2" aria-pressed="false"><i>03</i><strong>Estratégia</strong><small>Qual é a decisão?</small></button><button type="button" class="flow-node" data-stage="3" aria-pressed="false"><i>04</i><strong>Desdobramento tático</strong><small>Onde e como atuar?</small></button><button type="button" class="flow-node" data-stage="4" aria-pressed="false"><i>05</i><strong>Execução</strong><small>Quem entrega e quando?</small></button><button type="button" class="flow-node" data-stage="5" aria-pressed="false"><i>06</i><strong>Resultados e aprendizado</strong><small>O que mudou?</small></button></div></div><div class="detail-pane" aria-live="polite"><h3 id="stage-title">Inteligência</h3><p id="stage-question">O que está acontecendo?</p><p id="stage-body">Mercado, cultura, comportamento, observação de campo e contexto.</p><a class="arrow-link access" data-key="estrategia" target="_blank" rel="noopener noreferrer" aria-disabled="true">Consultar plano autorizado ↗</a></div><p class="caption">A revisão de resultados retroalimenta a inteligência. As etapas organizam o raciocínio; não representam uma sequência causal obrigatória.</p></section>
+<section class="workbench" id="ecossistemas-territoriais"><div class="section-head"><div><div class="eyebrow" style="color:var(--orange)">Territórios / <span data-label>SP/RJ</span></div><h2>Ecossistemas territoriais</h2></div><p>Classificações complementares: o mesmo estabelecimento pode ocupar mais de uma posição.</p></div><div class="filter-row"><input id="territory-filter" type="search" placeholder="Filtrar conceitos…" aria-label="Filtrar conceitos territoriais"><span class="caption" id="territory-count">8 conceitos</span></div><div class="territory-list"><details data-territory><summary>Hotzones</summary><em>Unidade geográfica</em><p>Área delimitada para leitura conjunta de circulação e operação.</p></details><details data-territory><summary>Castelos</summary><em>Papel estratégico da conta</em><p>Estabelecimento de referência; classificar a função separadamente da localização.</p></details><details data-territory><summary>Cenas culturais</summary><em>Unidade relacional</em><p>Relações entre práticas, espaços, repertórios e comunidades.</p></details><details data-territory><summary>Casas de tendência</summary><em>Papel cultural do PDV</em><p>Estabelecimentos de referência para observar mudanças de formato.</p></details><details data-territory><summary>Orla e turismo</summary><em>Contexto territorial</em><p>Ambientes sazonais e horários variados; distinguir passagem de permanência.</p></details><details data-territory><summary>Redes</summary><em>Estrutura comercial</em><p>Conjunto de unidades com gestão ou negociação comum.</p></details><details data-territory><summary>Eventos</summary><em>Unidade temporal</em><p>Programação localizada em data, horário, espaço e contexto.</p></details><details data-territory><summary>Comunidades</summary><em>Unidade relacional</em><p>Grupos e vínculos que atravessam lugares e ocasiões.</p></details></div><p class="caption">Ocasião como unidade de análise: observar dia, horário, programação e contexto, em vez de inferir a função do estabelecimento apenas pelo endereço. A base de contas e os responsáveis são mantidos no destino autorizado.</p><a class="arrow-link access" data-key="territorios" target="_blank" rel="noopener noreferrer" aria-disabled="true">Abrir base territorial da praça ↗</a></section><details class="config-panel" id="config"><summary>Configurar acessos por praça</summary><p>Adicione links autorizados para <strong data-label>SP/RJ</strong>. Eles são armazenados apenas neste navegador, não enviados ao GitHub. Não cole senhas, tokens ou credenciais.</p><form id="link-form"><div class="config-grid"><label class="field">Planilha mestre<input type="url" inputmode="url" name="master" placeholder="https://…" autocomplete="off"></label><label class="field">Visão estratégica<input type="url" inputmode="url" name="estrategia" placeholder="https://…" autocomplete="off"></label><label class="field">Inteligência<input type="url" inputmode="url" name="inteligencia" placeholder="https://…" autocomplete="off"></label><label class="field">Territórios<input type="url" inputmode="url" name="territorios" placeholder="https://…" autocomplete="off"></label><label class="field">Plataformas<input type="url" inputmode="url" name="plataformas" placeholder="https://…" autocomplete="off"></label><label class="field">Pessoas<input type="url" inputmode="url" name="pessoas" placeholder="https://…" autocomplete="off"></label><label class="field">Calendário<input type="url" inputmode="url" name="calendario" placeholder="https://…" autocomplete="off"></label><label class="field">Performance<input type="url" inputmode="url" name="performance" placeholder="https://…" autocomplete="off"></label><label class="field">Biblioteca<input type="url" inputmode="url" name="biblioteca" placeholder="https://…" autocomplete="off"></label><label class="field">Sistema anterior<input type="url" inputmode="url" name="legacy" placeholder="https://…" autocomplete="off"></label></div><div class="config-actions"><button type="submit">Salvar nesta praça</button><button type="button" id="clear-config">Limpar links desta praça</button><span id="save-status" role="status" class="notice"></span></div></form></details>
+<div class="security"><strong>Dados operacionais.</strong> Este portal não possui autenticação própria. O controle de acesso é responsabilidade de cada documento de destino. O armazenamento local não protege informações em dispositivos compartilhados. Não há consulta automática a dados internos.</div><div class="legal">On-Trade OS · SP/RJ · versão de desenvolvimento · módulos 2027</div></main><nav class="mobile-dock"><a href="#top"><b>⌂</b>Home</a><a href="#estrategia"><b>▦</b>Estratégia</a><a href="#territorios"><b>◎</b>Praças</a><a href="#performance"><b>◆</b>Score</a><a href="#config" data-setup><b>⚙</b>Acessos</a></nav>
+<script>(function(){"use strict";const storageKey="ontrade-os-v2027-links";const keys=["master","estrategia","inteligencia","territorios","plataformas","pessoas","calendario","performance","biblioteca","legacy"];let current="SP/RJ",data={};try{let p=JSON.parse(localStorage.getItem(storageKey)||"{}");if(p&&typeof p==="object"&&!Array.isArray(p))data=p;}catch(e){}const form=document.getElementById("link-form"),config=document.getElementById("config"),status=document.getElementById("save-status");
+function safeURL(v){if(typeof v!=="string"||!v.trim())return "";try{const u=new URL(v.trim());return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";}catch(e){return "";}}
+function render(){const chosen=data[current]||{};document.querySelectorAll("[data-scope]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.scope===current)));document.querySelectorAll("[data-label]").forEach(el=>el.textContent=current);document.getElementById("scope-title").textContent=current==="RJ"?"Rio de Janeiro":current==="SP"?"São Paulo":"Visão integrada SP/RJ";document.getElementById("scope-desc").textContent=current==="SP/RJ"?"Configure os acessos de cada praça separadamente.":"Links exclusivos desta praça; sem substituição automática por outra.";keys.forEach(k=>form.elements.namedItem(k).value=safeURL(chosen[k]));document.querySelectorAll("[data-key]").forEach(el=>{const v=safeURL(chosen[el.dataset.key]);if(v){el.href=v;el.removeAttribute("aria-disabled");el.title="Abrir link configurado";}else{el.removeAttribute("href");el.setAttribute("aria-disabled","true");el.title="Configure o acesso desta praça";}});}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(data));return true;}catch(e){return false;}}
+document.querySelectorAll("[data-scope]").forEach(el=>el.addEventListener("click",()=>{current=el.dataset.scope;status.textContent="";render();}));document.querySelectorAll("[data-setup]").forEach(el=>el.addEventListener("click",()=>{config.open=true;}));document.querySelectorAll(".access").forEach(el=>{el.tabIndex=0;function open(e){if(el.getAttribute("aria-disabled")==="true"){e.preventDefault();config.open=true;config.scrollIntoView({block:"start"});}}el.addEventListener("click",open);el.addEventListener("keydown",e=>{if(e.key==="Enter")open(e);});});
+form.addEventListener("submit",e=>{e.preventDefault();const next={};for(const k of keys){const raw=form.elements.namedItem(k).value.trim(),v=safeURL(raw);if(raw&&!v){status.textContent="Use um endereço HTTPS válido, sem credenciais.";form.elements.namedItem(k).focus();return;}if(v)next[k]=v;}data[current]=next;const ok=persist();render();status.textContent=ok?"Links salvos para "+current+".":"Links disponíveis apenas nesta sessão.";});document.getElementById("clear-config").addEventListener("click",()=>{if(!window.confirm("Limpar os links de "+current+"?"))return;delete data[current];const ok=persist();render();status.textContent=ok?"Links removidos.":"Links removidos nesta sessão.";});const stages=[["01","Inteligência","O que está acontecendo?","Mercado, cultura, comportamento, observação de campo e contexto."],["02","Diagnóstico","O que explica a situação?","Separar evidência, interpretação, hipótese e contrassinal."],["03","Estratégia","Qual é a decisão?","Definir objetivo, prioridade, oportunidade e critérios."],["04","Desdobramento tático","Onde e como atuar?","Relacionar território, ocasião, tipo de estabelecimento, projeto e recursos."],["05","Execução","Quem entrega e quando?","Responsáveis, calendário, dependências, aprovação e qualidade."],["06","Resultados e aprendizado","O que mudou?","Distinguir execução, efeitos, resultados e revisar a decisão."]];document.querySelectorAll("[data-stage]").forEach(el=>el.addEventListener("click",()=>{const s=stages[Number(el.dataset.stage)];if(!s)return;document.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));document.getElementById("stage-title").textContent=s[1];document.getElementById("stage-question").textContent=s[2];document.getElementById("stage-body").textContent=s[3];}));const filter=document.getElementById("territory-filter");const normalize=v=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();filter.addEventListener("input",()=>{let count=0;const query=normalize(filter.value.trim());document.querySelectorAll("[data-territory]").forEach(el=>{const match=normalize(el.textContent).includes(query);el.hidden=!match;if(match)count++;});document.getElementById("territory-count").textContent=count+" conceitos";});render();})();</script></body></html>
